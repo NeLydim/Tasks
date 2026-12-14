@@ -1,0 +1,139 @@
+import random
+
+# Задача номер 1
+
+def max_in_column(matrix, col_index):
+    max_val = matrix[0][col_index]
+    for row in matrix:
+        if row[col_index] > max_val:
+            max_val = row[col_index]
+    return max_val
+
+Massive1 = [
+    [3, -5, 12, 4],
+    [8, 7, 1, 9],
+    [-2, 10, 6, 3],
+    [5, 2, 11, -1],
+]
+
+print("Исходный массив:")
+for row in Massive1:
+    print(*row)
+
+sum_max = 0
+cols = len(Massive1[0])
+for j in range(cols):
+    sum_max += max_in_column(Massive1, j)
+
+print("Сумма максимальных элементов столбцов:", sum_max)
+print()
+
+# Задача номер 2
+
+def all_positive_even(row):
+    if len(row) == 0:
+        return False
+    for num in row:
+        if num <= 0 or num % 2 != 0:
+            return False
+    return True
+
+Massive2 = [
+    [2, 4, 6, 8],
+    [0, 2, 4, 6],
+    [-2, 4, 8, 10],
+    [1, 3, 5, 7],
+    [12, 18, 24, 2],
+]
+
+print("Исходный массив:")
+for row in Massive2:
+    print(*row)
+
+count_rows = 0
+for row in Massive2:
+    if all_positive_even(row):
+        count_rows += 1
+
+print("Количество строк, состоящих только из положительных четных элементов:", count_rows)
+print()
+
+# Задача номер 3
+
+def min_in_column(matrix, col_index):
+    min_val = matrix[0][col_index]
+    for row in matrix:
+        if row[col_index] < min_val:
+            min_val = row[col_index]
+    return min_val
+
+rows = int(input("Введите количество строк массива: "))
+Massive3 = []
+for i in range(rows):
+    row = list(map(int, input(f"Введите элементы {i + 1}-й строки через пробел: ").split()))
+    Massive3.append(row)
+
+even_min_count = 0
+if rows > 0 and len(Massive3[0]) > 0:
+    min_elements = []
+    cols = len(Massive3[0])
+    for j in range(cols):
+        col_min = min_in_column(Massive3, j)
+        min_elements.append(col_min)
+        if col_min % 2 == 0:
+            even_min_count += 1
+    print("Минимальные элементы столбцов:", min_elements)
+
+print("Количество четных чисел среди минимальных элементов столбцов:", even_min_count)
+print()
+
+# Задача номер 4
+
+def only_zero_or_one(matrix, col_index):
+    for row in matrix:
+        if row[col_index] != 0 and row[col_index] != 1:
+            return False
+    return True
+
+Massive4 = [
+    [5, 0, 3, 1],
+    [2, 1, 7, 1],
+    [9, 0, 4, 0],
+    [8, 1, 6, 1],
+]
+
+print("Исходный массив:")
+for row in Massive4:
+    print(*row)
+
+binary_columns = []
+cols = len(Massive4[0])
+for j in range(cols):
+    if only_zero_or_one(Massive4, j):
+        binary_columns.append(j + 1)
+
+if len(binary_columns) > 0:
+    print("В массиве есть столбцы, состоящие только из 0 или 1. Номера столбцов:", *binary_columns)
+else:
+    print("В массиве нет столбцов, состоящих только из 0 или 1.")
+print()
+
+# Задача номер 5
+
+def swap_row_pairs(matrix):
+    for i in range(0, len(matrix) - 1, 2):
+        matrix[i], matrix[i + 1] = matrix[i + 1], matrix[i]
+
+rows_count = 6
+cols_count = 5
+Massive5 = [[random.randint(1, 50) for _ in range(cols_count)] for _ in range(rows_count)]
+
+print("Исходный массив:")
+for row in Massive5:
+    print(*row)
+
+swap_row_pairs(Massive5)
+
+print("Выходной массив (строки поменяны попарно):")
+for row in Massive5:
+    print(*row)
